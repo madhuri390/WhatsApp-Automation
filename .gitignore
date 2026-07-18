@@ -1,0 +1,26 @@
+# Secrets — NEVER commit
+.env
+.env.local
+.env copy.example
+
+# Personal deployment runbook (contains live keys, project ref, phone numbers)
+GO-LIVE.md
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Dependencies
+node_modules/
+
+# Trigger.dev
+.trigger/
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store

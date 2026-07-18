@@ -1,0 +1,28 @@
+{
+  "name": "whatsapp-rag-support-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "trigger.dev dev",
+    "deploy": "trigger.dev deploy"
+  },
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "@supabase/supabase-js": "^2.110.0",
+    "@trigger.dev/sdk": "^4.4.6",
+    "google-auth-library": "^10.9.0",
+    "unpdf": "^1.6.2",
+    "ws": "^8.21.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/ws": "^8.18.1",
+    "trigger.dev": "^4.4.6",
+    "typescript": "^5.6.0"
+  }
+}

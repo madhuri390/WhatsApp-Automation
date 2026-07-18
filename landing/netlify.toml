@@ -1,0 +1,13 @@
+# Netlify config for the FitReply landing site.
+# Drag-drop this "landing" folder to Netlify, or point a site's publish dir here.
+
+[[headers]]
+  for = "/automation-reel.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitReply — a WhatsApp assistant for personal trainers. It answers leads instantly, onboards new clients, runs daily check-ins, and sends payment and session reminders — on your own number.">
+<meta name="theme-color" content="#1b9e5f">
+<meta property="og:title" content="FitReply — Your WhatsApp answers clients while you train">
+<meta property="og:description" content="A WhatsApp assistant for personal trainers: instant lead replies, auto-onboarding, daily check-ins, and payment & session reminders.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8F%8B%EF%B8%8F</text></svg>">
+<title>FitReply — Your WhatsApp answers clients while you train</title>
+<style>
+  :root {
+    --ink: #0f1f19;
+    --ink-soft: #3d5248;
+    --paper: #f1f5f0;
+    --card: #ffffff;
+    --line: #d9e3d8;
+    --accent: #1b9e5f;
+    --accent-deep: #157a49;
+    --amber: #de9f2b;
+    --amber-ink: #7a5410;
+    --amber-bg: #fdf3dd;
+    --bubble-out: #d9f2e1;
+    --bubble-in: #ffffff;
+    --bubble-ink: #12281e;
+    --chat-bg: #e4ece2;
+    --phone-shell: #0f1f19;
+    --shadow: 0 24px 60px rgba(15, 31, 25, 0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8efe9;
+      --ink-soft: #9db3a6;
+      --paper: #0d1713;
+      --card: #142019;
+      --line: #24352b;
+      --accent: #2fbe78;
+      --accent-deep: #27a266;
+      --amber: #e5ad45;
+      --amber-ink: #f0cf8e;
+      --amber-bg: #2b2210;
+      --bubble-out: #17513a;
+      --bubble-in: #1d2b23;
+      --bubble-ink: #e6f2e9;
+      --chat-bg: #0a120e;
+      --phone-shell: #050a07;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="light"] {
+    --ink: #0f1f19;
+    --ink-soft: #3d5248;
+    --paper: #f1f5f0;
+    --card: #ffffff;
+    --line: #d9e3d8;
+    --accent: #1b9e5f;
+    --accent-deep: #157a49;
+    --amber: #de9f2b;
+    --amber-ink: #7a5410;
+    --amber-bg: #fdf3dd;
+    --bubble-out: #d9f2e1;
+    --bubble-in: #ffffff;
+    --bubble-ink: #12281e;
+    --chat-bg: #e4ece2;
+    --phone-shell: #0f1f19;
+    --shadow: 0 24px 60px rgba(15, 31, 25, 0.16);
+  }
+  :root[data-theme="dark"] {
+    --ink: #e8efe9;
+    --ink-soft: #9db3a6;
+    --paper: #0d1713;
+    --card: #142019;
+    --line: #24352b;
+    --accent: #2fbe78;
+    --accent-deep: #27a266;
+    --amber: #e5ad45;
+    --amber-ink: #f0cf8e;
+    --amber-bg: #2b2210;
+    --bubble-out: #17513a;
+    --bubble-in: #1d2b23;
+    --bubble-ink: #e6f2e9;
+    --chat-bg: #0a120e;
+    --phone-shell: #050a07;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: 64px 48px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .hero-grid > * { min-width: 0; }
+  h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    margin: 14px 0 20px;
+    text-wrap: balance;
+  }
+  h1 .hl { color: var(--accent); }
+  .lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 34em;
+    margin: 0 0 28px;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { background: var(--accent-deep); transform: translateY(-1px); }
+  .btn:focus-visible, .tab:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .cta-note {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .proof-line {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .proof-line div strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .proof-line div span { font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Scenario tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+  }
+  .tab:hover:not([aria-selected="true"]) { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Phone ---------- */
+  .phone-col { display: flex; flex-direction: column; align-items: center; }
+  .phone {
+    width: 100%;
+    max-width: 375px;
+    background: var(--phone-shell);
+    border-radius: 34px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+  }
+  .screen {
+    background: var(--chat-bg);
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 560px;
+  }
+  .chat-header {
+    background: var(--accent-deep);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--accent-deep);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .chat-header .who { line-height: 1.2; }
+  .chat-header .who b { font-size: 15px; display: block; }
+  .chat-header .who span { font-size: 12px; opacity: 0.85; }
+  .chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .day-chip {
+    align-self: center;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--card);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .msg {
+    max-width: 82%;
+    padding: 9px 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--bubble-ink);
+    position: relative;
+    animation: pop-in 0.25s ease both;
+  }
+  .msg.in  { background: var(--bubble-in);  align-self: flex-start; border-bottom-left-radius: 3px; }
+  .msg.out { background: var(--bubble-out); align-self: flex-end;   border-bottom-right-radius: 3px; }
+  .msg .t {
+    position: absolute;
+    right: 10px; bottom: 5px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .typing {
+    align-self: flex-end;
+    background: var(--bubble-out);
+    border-radius: 12px;
+    border-bottom-right-radius: 3px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 5px;
+    animation: pop-in 0.2s ease both;
+  }
+  .typing i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    animation: blink 1s infinite;
+  }
+  .typing i:nth-child(2) { animation-delay: 0.18s; }
+  .typing i:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes blink { 0%,80%,100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+  /* Trainer alert card */
+  .alert-card {
+    width: 100%;
+    max-width: 375px;
+    margin-top: 14px;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: pop-in 0.3s ease both;
+  }
+  .alert-card.hidden { display: none; }
+  .alert-card .bell { font-size: 20px; line-height: 1.3; }
+  .alert-card .a-label {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-ink);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .alert-card p { margin: 0; font-size: 13.5px; color: var(--ink); }
+
+  .replay {
+    margin-top: 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+  }
+  .replay:hover { border-color: var(--accent); color: var(--accent); }
+  .replay:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  section.alt { border-top: 1px solid var(--line); }
+  h2 {
+    font-size: clamp(26px, 3.4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin: 12px 0 8px;
+    text-wrap: balance;
+  }
+  .sub { color: var(--ink-soft); max-width: 40em; margin: 0 0 36px; }
+
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pain {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pain .p-when {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .pain h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+  .pain p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .pain .fix {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .pain .fix b { color: var(--accent); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 18px;
+  }
+  .step .s-num {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .step h3 { margin: 6px 0 6px; font-size: 17px; font-weight: 800; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  .honesty {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .honesty .shield { font-size: 30px; line-height: 1.2; }
+  .honesty h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .honesty p { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 52em; }
+
+  /* ---------- Sticky header / nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 18px; letter-spacing: -0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .brand-mark { color: var(--accent); font-size: 15px; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 14.5px; font-weight: 600;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+  .nav-cta:hover { background: var(--accent-deep); }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 40px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-toggle svg { width: 22px; height: 22px; }
+  .nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Embedded demo video ---------- */
+  .video-wrap { display: flex; justify-content: center; }
+  .demo-video {
+    width: auto;
+    max-width: 100%;
+    max-height: 660px;
+    border-radius: 24px;
+    background: #000;
+    box-shadow: var(--shadow);
+  }
+
+  .final {
+    text-align: center;
+    padding: 72px 0 88px;
+    border-top: 1px solid var(--line);
+  }
+  .final h2 { margin-bottom: 14px; }
+  .final .sub { margin: 0 auto 30px; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    text-align: center;
+  }
+  footer .foot-tag {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+  footer .foot-copy {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding-block: 36px 40px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .lede { max-width: none; }
+    .pain-grid, .steps { grid-template-columns: 1fr; }
+    .screen { height: 520px; }
+  }
+
+  /* Mobile nav: collapse links into a toggle dropdown */
+  @media (max-width: 720px) {
+    .nav-toggle { display: flex; }
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 8px 20px 18px;
+      display: none;
+    }
+    .nav.open .nav-links { display: flex; }
+    .nav-links a {
+      padding: 13px 6px;
+      font-size: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-links a:last-child { border-bottom: none; }
+    .nav-cta {
+      text-align: center;
+      margin-top: 10px;
+      padding: 13px 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding-block: 24px 32px; }
+    h1 { font-size: clamp(27px, 8.5vw, 40px); }
+    .lede { font-size: 16.5px; margin-bottom: 24px; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .cta-row .btn { text-align: center; }
+    .cta-note { text-align: center; }
+    .proof-line { gap: 16px 24px; margin-top: 28px; }
+    .proof-line div strong { font-size: 19px; }
+    .screen { height: 460px; }
+    section { padding: 44px 0; }
+    .honesty { flex-direction: column; gap: 12px; padding: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .msg, .typing, .alert-card { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="top">
+  <div class="nav-wrap">
+    <a class="brand" href="#top"><span class="brand-mark">◆</span> FitReply</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#problem">The problem</a>
+      <a href="#watch">Watch demo</a>
+      <a href="#how">How it works</a>
+      <a class="nav-cta" href="#get-it">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">WhatsApp assistant for personal trainers</span>
+      <h1>Your WhatsApp replies to clients <span class="hl">while you're mid-set.</span></h1>
+      <p class="lede">
+        Leads message at 2 AM. Clients forget sessions. Check-ins pile up.
+        FitReply sits on your WhatsApp number and handles all of it — using only
+        <em>your</em> rates, plans and rules — and pings you the moment a human is needed.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#get-it">Get it on your number →</a>
+        <span class="cta-note">Free pilot · set up in 1 day · your number stays yours</span>
+      </div>
+      <div class="proof-line">
+        <div><strong>&lt;10 sec</strong><span>reply to every lead, 24/7</span></div>
+        <div><strong>0</strong><span>made-up prices or advice</span></div>
+        <div><strong>1 ping</strong><span>when it needs the real you</span></div>
+      </div>
+    </div>
+
+    <div class="phone-col">
+      <div class="tabs" role="tablist" aria-label="Demo scenarios">
+        <button class="tab" role="tab" aria-selected="true" data-s="0">2 AM lead</button>
+        <button class="tab" role="tab" aria-selected="false" data-s="1">No-show saver</button>
+        <button class="tab" role="tab" aria-selected="false" data-s="2">Check-in</button>
+        <button class="tab" role="tab" aria-selected="false" data-s="3">Knows its limits</button>
+      </div>
+
+      <div class="phone" aria-label="WhatsApp chat demo">
+        <div class="screen">
+          <div class="chat-header">
+            <div class="avatar">CA</div>
+            <div class="who"><b>Coach Arjun · Fitness</b><span id="hdr-status">online</span></div>
+          </div>
+          <div class="chat-body" id="chat"></div>
+        </div>
+      </div>
+
+      <div class="alert-card hidden" id="alert">
+        <div class="bell">🔔</div>
+        <div>
+          <span class="a-label">Meanwhile, on your phone</span>
+          <p id="alert-text"></p>
+        </div>
+      </div>
+
+      <button class="replay" id="replay">↻ replay this conversation</button>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="problem">
+  <div class="wrap">
+    <span class="eyebrow">The three leaks in every trainer's week</span>
+    <h2>You're not losing clients in the gym. You're losing them in your inbox.</h2>
+    <p class="sub">Every one of these happens on WhatsApp — where you already work, but can't always be.</p>
+    <div class="pain-grid">
+      <div class="pain">
+        <span class="p-when">2:14 AM · new message</span>
+        <h3>Leads go cold</h3>
+        <p>Someone sees your reel, asks "what are your charges?" — and by the time you reply after your morning clients, they've booked with whoever answered first.</p>
+        <div class="fix"><b>Fix:</b> instant answer with your real prices, then it offers them an intro-call slot and pings you with the lead's details.</div>
+      </div>
+      <div class="pain">
+        <span class="p-when">6:30 AM · empty gym floor</span>
+        <h3>No-shows eat your income</h3>
+        <p>A missed session is an hour you can't invoice and can't resell. "Sorry sir, forgot 🙏" doesn't pay rent.</p>
+        <div class="fix"><b>Fix:</b> automatic evening-before reminders with one-tap confirm or reschedule — before the slot is wasted.</div>
+      </div>
+      <div class="pain">
+        <span class="p-when">Week 3 · silence</span>
+        <h3>Clients quietly ghost</h3>
+        <p>They skip one workout, then two, then stop replying — and cancel at renewal. You find out when it's too late to save them.</p>
+        <div class="fix"><b>Fix:</b> daily check-ins that log every workout, and a flag on your phone the moment someone goes quiet.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <span class="eyebrow">Setup</span>
+    <h2>On your number in one day. Nothing for you to learn.</h2>
+    <p class="sub">No app for your clients to download — they just message you on WhatsApp like they already do.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="s-num">STEP 1</span>
+        <h3>Send me your info</h3>
+        <p>Your rates, packages, timings, gym address, rules — forward it as text, a PDF, even voice notes. That becomes the assistant's only source of truth.</p>
+      </div>
+      <div class="step">
+        <span class="s-num">STEP 2</span>
+        <h3>I wire it to WhatsApp</h3>
+        <p>It goes live on a WhatsApp Business number for your brand. Your personal chats stay personal.</p>
+      </div>
+      <div class="step">
+        <span class="s-num">STEP 3</span>
+        <h3>You just train</h3>
+        <p>It answers leads, confirms sessions and runs check-ins. Anything it can't handle lands on your phone as a single alert — you reply when you're free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="honesty">
+      <div class="shield">🛡️</div>
+      <div>
+        <h3>It never makes things up. Ever.</h3>
+        <p>
+          The assistant answers only from the information you gave it. Ask it something outside that —
+          a medical question, a discount it wasn't told about — and it says so honestly, tells the client
+          you'll reply personally, and alerts you immediately. Your reputation is the product; guessing is not allowed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="watch">
+  <div class="wrap">
+    <span class="eyebrow">Not a mockup</span>
+    <h2>Watch the real assistant handle a real client.</h2>
+    <p class="sub">The chat above is a simulation of what your clients see. This is a screen recording of the
+      actual working bot — answering a lead with real prices, onboarding them, running an evening check-in,
+      and flagging the coach when a client mentions an injury.</p>
+    <div class="video-wrap">
+      <video class="demo-video" controls preload="metadata" playsinline>
+        <source src="automation-reel.mp4" type="video/mp4">
+        Your browser can't play embedded video.
+        <a href="automation-reel.mp4">Download the demo instead.</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="final wrap" id="get-it">
+  <span class="eyebrow">Free pilot · limited to 5 trainers</span>
+  <h2>Want this running on your number by this weekend?</h2>
+  <p class="sub">
+    I'm setting this up free for the first five trainers in exchange for honest feedback.
+    Reply to my message — or ping me on WhatsApp — and it'll be answering your leads within a day.
+  </p>
+  <a class="btn" href="https://wa.me/917675890762?text=Hi%2C%20I%20saw%20the%20FitReply%20demo%20—%20set%20it%20up%20for%20me">Message me on WhatsApp →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-tag">FITREPLY · A WHATSAPP ASSISTANT BUILT FOR COACHES</p>
+    <p class="foot-copy">© <span id="year">2026</span> FitReply. All rights reserved. Demo conversations use fictional clients.</p>
+  </div>
+</footer>
+
+<script>
+  var scenarios = [
+    {
+      status: "online",
+      day: "TUE · 2:14 AM",
+      msgs: [
+        { dir: "in",  t: "2:14 AM", text: "Hi! Saw your reel 🔥 Do you do online coaching? What are the charges?" },
+        { dir: "out", t: "2:14 AM", text: "Hey! 👋 Yes — Coach Arjun takes 1-on-1 online clients. Plans start at ₹4,500/month: custom workout + diet plan and weekly video check-ins. Want a free 15-min intro call with Arjun?" },
+        { dir: "in",  t: "2:15 AM", text: "Yes please!" },
+        { dir: "out", t: "2:15 AM", text: "Done ✅ Arjun has tomorrow 7:30 AM or 6:00 PM free. Which works for you?" }
+      ],
+      alert: "New lead: Priya — asked about online coaching, wants an intro call. Answered in 8 seconds while you slept."
+    },
+    {
+      status: "online",
+      day: "WED · 7:00 PM",
+      msgs: [
+        { dir: "out", t: "7:00 PM", text: "Hi Rohit! Reminder: leg day tomorrow, 6:30 AM at Iron Temple Gym 🦵 Reply YES to confirm or MOVE to reschedule." },
+        { dir: "in",  t: "7:12 PM", text: "YES 💪" },
+        { dir: "out", t: "7:12 PM", text: "Locked in ✅ Sleep early — the squat rack is waiting 😄" }
+      ],
+      alert: "Rohit confirmed tomorrow 6:30 AM. Your 6:30 slot won't go to waste."
+    },
+    {
+      status: "online",
+      day: "THU · 8:00 AM",
+      msgs: [
+        { dir: "out", t: "8:00 AM", text: "Morning Sneha! Yesterday was Push Day — how did it go? Rate it 1–5 👊" },
+        { dir: "in",  t: "8:31 AM", text: "4! shoulder press felt really heavy though" },
+        { dir: "out", t: "8:31 AM", text: "4/5 logged 🔥 That's 6 workouts in a row — best streak yet. I've noted the shoulder press issue for Arjun to check before your next session." }
+      ],
+      alert: "Sneha: 6-workout streak, but flagged shoulder press felt heavy — review before her Saturday session."
+    },
+    {
+      status: "online",
+      day: "FRI · 11:40 AM",
+      msgs: [
+        { dir: "in",  t: "11:40 AM", text: "Can you train my mother? She had a knee replacement 6 months back" },
+        { dir: "out", t: "11:40 AM", text: "That deserves Arjun's personal attention — I won't guess on anything medical. I've sent him your question and he'll reply to you personally within a couple of hours 🙏" }
+      ],
+      alert: "Needs you: post-surgery training question from +91 98xxx xx210. The assistant promised your personal reply."
+    }
+  ];
+
+  var chatEl = document.getElementById("chat");
+  var alertEl = document.getElementById("alert");
+  var alertText = document.getElementById("alert-text");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var timers = [];
+  var current = 0;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function later(fn, ms) { timers.push(setTimeout(fn, reduced ? 0 : ms)); }
+
+  function bubble(m) {
+    var div = document.createElement("div");
+    div.className = "msg " + m.dir;
+    div.innerHTML = m.text.replace(/&/g, "&amp;").replace(/</g, "&lt;") +
+      '<span class="t">' + m.t + "</span>";
+    chatEl.appendChild(div);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function play(idx) {
+    clearTimers();
+    current = idx;
+    chatEl.innerHTML = "";
+    alertEl.classList.add("hidden");
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", i === idx ? "true" : "false");
+    });
+
+    var sc = scenarios[idx];
+    var chip = document.createElement("div");
+    chip.className = "day-chip";
+    chip.textContent = sc.day;
+    chatEl.appendChild(chip);
+
+    var delay = 500;
+    sc.msgs.forEach(function (m) {
+      if (m.dir === "out") {
+        // typing indicator before the assistant replies
+        later(function () {
+          var ty = document.createElement("div");
+          ty.className = "typing";
+          ty.id = "ty";
+          ty.innerHTML = "<i></i><i></i><i></i>";
+          chatEl.appendChild(ty);
+          chatEl.scrollTop = chatEl.scrollHeight;
+        }, delay);
+        delay += 1100;
+        later(function () {
+          var ty = document.getElementById("ty");
+          if (ty) ty.remove();
+          bubble(m);
+        }, delay);
+      } else {
+        later(function () { bubble(m); }, delay);
+      }
+      delay += 900;
+    });
+
+    later(function () {
+      alertText.textContent = sc.alert;
+      alertEl.classList.remove("hidden");
+    }, delay + 300);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { play(parseInt(t.dataset.s, 10)); });
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") tabs[(i + 1) % tabs.length].focus();
+      if (e.key === "ArrowLeft") tabs[(i + tabs.length - 1) % tabs.length].focus();
+    });
+  });
+  document.getElementById("replay").addEventListener("click", function () { play(current); });
+
+  play(0);
+
+  // Loop through scenarios while the visitor watches, until they interact.
+  var autoAdvance = !reduced;
+  document.querySelector(".tabs").addEventListener("click", function () { autoAdvance = false; });
+  document.getElementById("replay").addEventListener("click", function () { autoAdvance = false; });
+  (function cycle() {
+    setTimeout(function () {
+      if (autoAdvance) play((current + 1) % scenarios.length);
+      cycle();
+    }, 12000);
+  })();
+
+  // Mobile nav toggle
+  var nav = document.getElementById("top");
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  function closeNav() {
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  navToggle.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  // Close the menu after tapping any link
+  navLinks.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", closeNav);
+  });
+
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
